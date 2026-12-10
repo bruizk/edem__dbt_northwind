@@ -63,6 +63,10 @@ Si los datos todavía no están cargados, ejecutar:
 ```bash
 python setup/bootstrap.py --target postgres
 ```
+```bash
+docker compose run --rm --entrypoint python dbt /app/setup/bootstr
+ap.py --target postgres
+```
 
 ### 4. Comprobar la conexión y los datos
 
