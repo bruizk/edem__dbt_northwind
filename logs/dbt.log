@@ -1,0 +1,29 @@
+[0m15:52:00.816844 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff97f6a1b0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff9856fad0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff97a33f50>]}
+
+
+============================== 15:52:00.820870 | 704ff242-671f-4b0b-85c0-310a13261d47 ==============================
+[0m15:52:00.820870 [info ] [MainThread]: Running with dbt=1.11.17
+[0m15:52:00.821363 [debug] [MainThread]: running dbt with arguments {'partial_parse': 'True', 'log_path': 'logs', 'static_parser': 'True', 'quiet': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'log_format': 'default', 'log_cache_events': 'False', 'profiles_dir': '/root/.dbt', 'warn_error': 'None', 'indirect_selection': 'eager', 'fail_fast': 'False', 'invocation_command': 'dbt init northwind_analytics --skip-profile-setup', 'empty': 'None', 'no_print': 'None', 'target_path': 'None', 'version_check': 'True', 'introspect': 'True', 'send_anonymous_usage_stats': 'True', 'cache_selected_only': 'False', 'write_json': 'True', 'debug': 'False', 'use_colors': 'True', 'use_experimental_parser': 'False', 'printer_width': '80'}
+[0m15:52:00.825869 [info ] [MainThread]: Creating dbt configuration folder at /root/.dbt
+[0m15:52:00.826892 [debug] [MainThread]: Starter project path: /usr/local/lib/python3.12/site-packages/dbt/include/starter_project
+[0m15:52:00.848696 [info ] [MainThread]: 
+Your new dbt project "northwind_analytics" was created!
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m15:52:00.854160 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": true, "command_wall_clock_time": 0.06380421, "process_in_blocks": "120", "process_kernel_time": 0.191312, "process_mem_max_rss": "101564", "process_out_blocks": "2072", "process_user_time": 0.731308}
+[0m15:52:00.855342 [debug] [MainThread]: Command `dbt init` succeeded at 15:52:00.854972 after 0.07 seconds
+[0m15:52:00.856088 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff974ac770>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff98016540>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff97c61f10>]}
+[0m15:52:00.856481 [debug] [MainThread]: Flushing usage events
+[0m15:52:02.675403 [debug] [MainThread]: An error was encountered while trying to flush usage events
