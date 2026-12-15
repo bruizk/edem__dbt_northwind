@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: fct_order_items
+    description: Una fila por pedido y producto, con los importes cobrados en la línea original.
+    config:
+      tags:
+        - marts
+        - sales
+    columns:
+      - name: order_id
+        data_type: smallint
+        description: Identificador del pedido en Northwind.
+        data_tests:
+          - not_null
+      - name: product_id
+        data_type: smallint
+        description: Identificador del producto en el catálogo de Northwind.
+        data_tests:
+          - not_null
+      - name: customer_id
+        data_type: text
+        description: Identificador del cliente en Northwind.
+      - name: order_date
+        data_type: date
+        description: Fecha en la que el cliente realizó el pedido.
+      - name: unit_price
+        data_type: numeric
+        description: Precio unitario histórico registrado en la línea de pedido.
+      - name: quantity
+        data_type: integer
+        description: Número de unidades de la línea de pedido.
+      - name: discount_rate
+        data_type: numeric
+        description: Descuento de la línea expresado como fracción. Por ejemplo, 0.10 equivale al 10%.
+      - name: gross_amount
+        data_type: numeric
+        description: Valor de la mercancía antes de aplicar descuentos, sin incluir el transporte.
+      - name: discount_amount
+        data_type: numeric
+        description: Importe del descuento sobre la mercancía, sin incluir el transporte.
+      - name: net_amount
+        data_type: numeric
+        description: Importe bruto de la línea menos su descuento, sin incluir el transporte.

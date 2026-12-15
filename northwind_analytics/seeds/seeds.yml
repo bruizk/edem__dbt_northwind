@@ -1,0 +1,20 @@
+version: 2
+
+seeds:
+  - name: country_regions
+    description: Asignación de mercados comerciales a los países de los clientes de Northwind.
+    config:
+      quote_columns: false
+    columns:
+      - name: country
+        description: Nombre del país tal como se almacena en la tabla de clientes de Northwind.
+        data_tests:
+          - not_null
+          - unique
+      - name: sales_region
+        description: Mercado comercial asignado al país para los informes de ventas.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [Europe, North America, South America]

@@ -2,7 +2,194 @@ version: 2
 
 sources:
   - name: northwind
+    description: Tablas transaccionales originales de Northwind, cargadas mediante setup/bootstrap.py.
     schema: raw
     tables:
       - name: orders
+        description: Una fila por pedido, con información del cliente, del empleado y del envío.
+        columns:
+          - name: order_id
+            description: Clave primaria del pedido.
+            data_tests:
+              - unique
+              - not_null
+          - name: customer_id
+            description: Identificador del cliente en Northwind.
+          - name: employee_id
+            description: Identificador del empleado asignado al pedido.
+          - name: order_date
+            description: Fecha en la que el cliente realizó el pedido.
+          - name: required_date
+            description: Fecha límite solicitada para la entrega del pedido.
+          - name: shipped_date
+            description: Fecha de expedición del pedido. Nula si todavía no se ha enviado.
+          - name: ship_via
+            description: Identificador del transportista asignado al pedido.
+          - name: freight
+            description: Importe del transporte registrado en la cabecera del pedido, separado de las ventas de mercancías.
+          - name: ship_name
+            description: Nombre del destinatario registrado para el envío.
+          - name: ship_address
+            description: Dirección de destino registrada en el pedido.
+          - name: ship_city
+            description: Ciudad de destino registrada en el pedido.
+          - name: ship_region
+            description: Estado o región de destino registrado en el pedido.
+          - name: ship_postal_code
+            description: Código postal de destino registrado en el pedido.
+          - name: ship_country
+            description: País de destino registrado en el pedido.
+
       - name: order_details
+        description: Líneas de pedido. La granularidad es una fila por combinación de order_id y product_id.
+        columns:
+          - name: order_id
+            description: Identificador del pedido en Northwind.
+            data_tests:
+              - not_null
+          - name: product_id
+            description: Identificador del producto en el catálogo de Northwind.
+            data_tests:
+              - not_null
+          - name: unit_price
+            description: Precio unitario registrado al realizar el pedido.
+            data_tests:
+              - not_null
+          - name: quantity
+            description: Número de unidades de la línea de pedido.
+            data_tests:
+              - not_null
+          - name: discount
+            description: Descuento expresado como fracción; por ejemplo, 0.10 equivale al 10 por ciento.
+            data_tests:
+              - not_null
+
+      - name: customers
+        description: Empresas clientes y sus datos de contacto.
+        columns:
+          - name: customer_id
+            description: Identificador del cliente en Northwind.
+            data_tests:
+              - unique
+              - not_null
+          - name: company_name
+            description: Nombre de la empresa cliente.
+          - name: contact_name
+            description: Nombre de la persona de contacto principal de la empresa.
+          - name: contact_title
+            description: Cargo de la persona de contacto principal de la empresa.
+          - name: address
+            description: Dirección registrada para la entidad.
+          - name: city
+            description: Ciudad registrada en la dirección.
+          - name: region
+            description: Estado, provincia o región registrado en la dirección.
+          - name: postal_code
+            description: Código postal registrado en la dirección.
+          - name: country
+            description: País registrado en la dirección.
+          - name: phone
+            description: Número de teléfono registrado para la entidad.
+          - name: fax
+            description: Número de fax registrado para la empresa cliente.
+
+      - name: products
+        description: Catálogo de productos e información del inventario actual.
+        columns:
+          - name: product_id
+            description: Identificador del producto en el catálogo de Northwind.
+            data_tests:
+              - unique
+              - not_null
+          - name: product_name
+            description: Nombre del producto en el catálogo.
+          - name: supplier_id
+            description: Identificador del proveedor del producto.
+          - name: category_id
+            description: Identificador de la categoría del producto.
+          - name: quantity_per_unit
+            description: Descripción del envase o de la cantidad correspondiente a una unidad de venta.
+          - name: unit_price
+            description: Precio unitario indicado en el catálogo de productos.
+          - name: units_in_stock
+            description: Número de unidades registradas como disponibles actualmente en el inventario.
+          - name: units_on_order
+            description: Número de unidades pedidas para reponer el inventario.
+          - name: reorder_level
+            description: Nivel de existencias a partir del cual debe realizarse un nuevo pedido del producto.
+          - name: discontinued
+            description: Indicador numérico del sistema de origen que señala si el producto está descatalogado.
+
+      - name: categories
+        description: Categorías de productos mantenidas por el sistema de origen.
+        columns:
+          - name: category_id
+            description: Identificador de la categoría del producto.
+            data_tests:
+              - unique
+              - not_null
+          - name: category_name
+            description: Nombre de la categoría del producto.
+          - name: description
+            description: Descripción de los productos incluidos en la categoría.
+          - name: picture
+            description: Imagen binaria asociada a la categoría del producto.
+
+      - name: employees
+        description: Empleados de Northwind responsables de los pedidos.
+        columns:
+          - name: employee_id
+            description: Identificador del empleado en Northwind.
+            data_tests:
+              - unique
+              - not_null
+          - name: last_name
+            description: Apellidos del empleado.
+          - name: first_name
+            description: Nombre del empleado.
+          - name: title
+            description: Cargo del empleado.
+          - name: title_of_courtesy
+            description: Tratamiento de cortesía registrado para el empleado.
+          - name: birth_date
+            description: Fecha de nacimiento registrada para el empleado.
+          - name: hire_date
+            description: Fecha de contratación del empleado.
+          - name: address
+            description: Dirección registrada para la entidad.
+          - name: city
+            description: Ciudad registrada en la dirección.
+          - name: region
+            description: Estado, provincia o región registrado en la dirección.
+          - name: postal_code
+            description: Código postal registrado en la dirección.
+          - name: country
+            description: País registrado en la dirección.
+          - name: home_phone
+            description: Número de teléfono particular registrado para el empleado.
+          - name: extension
+            description: Extensión telefónica registrada para el empleado.
+          - name: photo
+            description: Fotografía binaria asociada al registro del empleado.
+          - name: notes
+            description: Notas de texto libre del registro del empleado.
+          - name: reports_to
+            description: Identificador de empleado del responsable directo. Nulo cuando no hay ningún responsable registrado.
+          - name: photo_path
+            description: Ruta o URL registrada para la fotografía del empleado.
+
+      - name: shippers
+        description: Transportistas responsables del envío de los pedidos de los clientes.
+        columns:
+          - name: shipper_id
+            description: Identificador del transportista en Northwind.
+            data_tests:
+              - unique
+              - not_null
+          - name: company_name
+            description: Nombre de la empresa de transporte.
+          - name: phone
+            description: Número de teléfono registrado para la entidad.
+    config:
+      tags:
+        - raw

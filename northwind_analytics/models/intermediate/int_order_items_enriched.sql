@@ -16,5 +16,5 @@ SELECT
     discount_rate,
     gross_amount,
     gross_amount * discount_rate as discount_amount,
-    gross_amount * (1 - discount_rate) as net_amount
+    {{ calculate_net_amount('gross_amount', 'discount_rate') }} as net_amount
 FROM amounts

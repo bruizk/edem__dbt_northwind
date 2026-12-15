@@ -1,5 +1,5 @@
 northwind_analytics:
-  target: local
+  target: bigquery
   outputs:
     local:
       type: postgres
@@ -9,4 +9,13 @@ northwind_analytics:
       password: "{{ env_var('POSTGRES_PASSWORD') }}"
       dbname: "{{ env_var('POSTGRES_DB') }}"
       schema: dbt_local
+      threads: 4
+
+    bigquery:
+      type: bigquery
+      method: oauth-secrets
+      token: "{{ env_var('DBT_ENV_SECRET_GCP_TOKEN') }}"
+      project: "{{ env_var('GOOGLE_CLOUD_PROJECT', '') }}"
+      dataset: "{{ env_var('DBT_BIGQUERY_DATASET', 'dbt_bigquery') }}"
+      location: "{{ env_var('DBT_BIGQUERY_LOCATION', 'EU') }}"
       threads: 4

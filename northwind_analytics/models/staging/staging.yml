@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: Una fila por cabecera de pedido, con los campos del cliente, las fechas de envío y el transporte estandarizados.
+    config:
+      tags:
+        - staging
+    columns:
+      - name: order_id
+        data_type: smallint
+        description: Identificador del pedido en Northwind.
+        data_tests:
+          - not_null
+          - unique
+      - name: customer_id
+        data_type: text
+        description: Identificador del cliente sin espacios en blanco al principio ni al final.
+      - name: employee_id
+        data_type: smallint
+        description: Identificador del empleado asignado al pedido.
+      - name: order_date
+        data_type: date
+        description: Fecha en la que el cliente realizó el pedido.
+      - name: required_date
+        data_type: date
+        description: Fecha límite solicitada para la entrega del pedido.
+      - name: shipped_date
+        data_type: date
+        description: Fecha de expedición del pedido. Nula si todavía no se ha enviado.
+      - name: shipper_id
+        data_type: smallint
+        description: Identificador del transportista asignado al pedido.
+      - name: freight_amount
+        data_type: numeric
+        description: Importe del transporte de la cabecera del pedido, convertido a un decimal con dos posiciones decimales.
+      - name: ship_name
+        data_type: character varying
+        description: Nombre del destinatario registrado para el envío.
+      - name: ship_city
+        data_type: character varying
+        description: Ciudad de destino registrada en el pedido.
+      - name: ship_region
+        data_type: character varying
+        description: Estado o región de destino registrado en el pedido.
+      - name: ship_country
+        data_type: character varying
+        description: País de destino registrado en el pedido.
+
+  - name: stg_order_details
+    description: Una fila por pedido y producto, con el precio y el descuento expresados como decimales.
+    config:
+      tags:
+        - staging
+    columns:
+      - name: order_id
+        data_type: smallint
+        description: Identificador del pedido en Northwind.
+      - name: product_id
+        data_type: smallint
+        description: Identificador del producto en el catálogo de Northwind.
+      - name: unit_price
+        data_type: numeric
+        description: Precio unitario histórico de la línea de pedido, redondeado a dos decimales.
+      - name: quantity
+        data_type: integer
+        description: Número de unidades de la línea de pedido.
+      - name: discount_rate
+        data_type: numeric
+        description: Descuento fraccionario convertido a decimal y redondeado a cuatro decimales.
